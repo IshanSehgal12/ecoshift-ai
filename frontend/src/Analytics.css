@@ -1,0 +1,252 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   ANALYTICS PAGE
+   ═══════════════════════════════════════════════════════════════════════ */
+
+.analytics {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+
+/* ── Period selector bar ── */
+.analytics__period-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.analytics__section-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.analytics__period-tabs {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+}
+
+.analytics__period-tab {
+    padding: 8px 18px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.analytics__period-tab:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.analytics__period-tab--active {
+    background: var(--accent-green);
+    color: #000;
+}
+
+
+/* ── Summary stat cards ── */
+.analytics__stats-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 1px;
+    background: var(--border-subtle);
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border-subtle);
+}
+
+.analytics__stat-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 16px;
+    background: var(--bg-card);
+    transition: background 0.3s ease;
+}
+
+.analytics__stat-card:hover {
+    background: var(--bg-card-hover);
+}
+
+.analytics__stat-icon {
+    font-size: 24px;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: rgba(0, 212, 170, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.analytics__stat-card:nth-child(3) .analytics__stat-icon {
+    background: rgba(245, 166, 35, 0.08);
+}
+
+.analytics__stat-card:nth-child(6) .analytics__stat-icon {
+    background: rgba(56, 189, 248, 0.08);
+}
+
+.analytics__stat-card>div {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.analytics__stat-value {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.analytics__stat-unit {
+    font-size: 11px;
+    font-weight: 500;
+    opacity: 0.6;
+}
+
+.analytics__stat-label {
+    font-size: 11px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+}
+
+
+/* ── Charts grid ── */
+.analytics__charts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.analytics__chart-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius);
+    padding: 20px;
+    animation: card-in 0.6s ease backwards;
+}
+
+.analytics__chart-card--wide {
+    grid-column: span 2;
+}
+
+.analytics__chart-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.analytics__chart-unit {
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--text-secondary);
+    background: rgba(255, 255, 255, 0.04);
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+
+/* ── Custom tooltip ── */
+.analytics__tooltip {
+    background: var(--bg-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 8px;
+    padding: 10px 14px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(12px);
+}
+
+.analytics__tooltip-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.analytics__tooltip-value {
+    font-size: 12px;
+    margin: 2px 0;
+}
+
+
+/* ── Pie chart legend ── */
+.analytics__pie-legend {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.analytics__pie-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 6px;
+    vertical-align: middle;
+}
+
+
+/* ── Recharts overrides ── */
+.recharts-text {
+    fill: var(--text-secondary) !important;
+}
+
+.recharts-legend-item-text {
+    color: var(--text-secondary) !important;
+    font-size: 11px !important;
+}
+
+.recharts-pie-label-text {
+    fill: var(--text-secondary) !important;
+    font-size: 10px !important;
+}
+
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+    .analytics__stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .analytics__charts-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .analytics__chart-card--wide {
+        grid-column: span 1;
+    }
+}
+
+@media (max-width: 640px) {
+    .analytics__stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .analytics__period-bar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

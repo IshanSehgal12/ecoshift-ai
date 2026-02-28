@@ -1,0 +1,67 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   GLOBAL RESET & DESIGN TOKENS — EcoShift AI (AMD SmartShift Theme)
+   ═══════════════════════════════════════════════════════════════════════ */
+
+:root {
+  /* ── Backgrounds ── */
+  --bg-primary: #0a0e14;
+  --bg-secondary: #12171f;
+  --bg-card: rgba(18, 23, 31, 0.80);
+  --bg-card-hover: rgba(26, 33, 44, 0.90);
+
+  /* ── Accents — AMD-inspired ── */
+  --accent-green: #00e68a;
+  /* Eco Green — edge/local compute */
+  --accent-red: #ED1C24;
+  /* AMD Radeon Red — cloud/high-power */
+  --accent-orange: #FF6B35;
+  /* AMD warm accent */
+  --accent-blue: #38bdf8;
+  /* Info / neutral accent */
+  --accent-purple: #7c3aed;
+  /* AI / bot messages */
+  --accent-yellow: #f5a623;
+
+  /* ── Sidebar ── */
+  --sidebar-width: 280px;
+  --sidebar-collapsed: 0px;
+
+  /* ── Text ── */
+  --text-primary: #e6edf3;
+  --text-secondary: #8b949e;
+  --text-muted: #484f58;
+
+  /* ── Borders ── */
+  --border-subtle: rgba(240, 246, 252, 0.08);
+
+  /* ── Misc ── */
+  --radius: 14px;
+  --radius-sm: 8px;
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+#root {
+  min-height: 100vh;
+}
